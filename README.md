@@ -4,7 +4,7 @@
 STM32F411RE MCU와 FT232 모듈을 활용하여 Modbus RTU 기반 통신 기능을 구현하고, HMI 화면과 연동하여 장비의 상태를 실시간으로 모니터링하는 임베디드 제어 프로젝트입니다. 
 단순한 모터 구동을 넘어, 산업 표준 통신 프로토콜 규격에 맞춘 PDU 명세서를 직접 설계하고 데이터를 맵핑하여 현업 수준의 통신 제어 역량을 검증하는 데 주안점을 두었습니다.
 
-## 🛠 사용 기술 (Tech Stack)
+## 🛠 사용 기술
 - **MCU:** STM32F411RE (ARM Cortex-M4)
 - **Language:** C / C++ (펌웨어 개발)
 - **Communication:** UART, Modbus RTU Protocol
@@ -26,6 +26,6 @@ HMI 연동을 위해 정의한 주요 데이터 맵핑 구조입니다.
 
 | Start Address | Length (bit) | Member Name | Description |
 |:---:|:---:|:---|:---|
-| `100` | 1 | `cb_fw_ver` | Control Board F/W Version (ex: 0x0101) |
+| `100` | 16 | `cb_fw_ver` | Control Board F/W Version (ex: 0x0101) |
 | `101` | 1 | `cb_run_status` | Control Board running state (0: off, 1: on) |
 | `101` | 1 | `cb_photo_status` |
